@@ -1,0 +1,16 @@
+from pybricks.hubs import PrimeHub
+from pybricks.pupdevices import Motor, ColorSensor, UltrasonicSensor, ForceSensor
+from pybricks.parameters import Button, Color, Direction, Port, Side, Stop, Axis
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait, StopWatch
+
+hub = PrimeHub()
+
+look = UltrasonicSensor(Port.C)
+colour = ColorSensor(Port.E)
+small = Motor(Port.D)
+big = Motor(Port.F)
+while True:
+    big.run(hub.imu.heading() - 37)
+    small.run(hub.imu.heading() - 37)
+    
